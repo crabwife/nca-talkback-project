@@ -1,5 +1,9 @@
 # Limited bandwidth and reliability in neural cellular automata
 
+How much information must a cell receive from its neighbors to reconstruct an image collectively? This project investigates the effect of communication bandwidth and reliability on neural cellular automata, comparing one-way transmission and query–reply architectures under deterministic, stochastic, and noisy channels. The experimental design distinguishes the number of bits transmitted from the capacity of the neural networks that produce and receive them.
+
+## Experimental design
+
 The current study is **Phase 1 only**: one image reproduced under translation, rotation and color changes. There is no second-class generation, switching, damage-repair task, or Phase 2 in any `study-*` profile. All Python source remains in code-only notebooks, seed 63, with ordered PDP handoffs:
 
 `a_import → b_prepare → c_models → d_phase1_train → e_phase1_test → f_compare`
