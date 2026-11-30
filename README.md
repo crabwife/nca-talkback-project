@@ -17,7 +17,7 @@ The completed `vacc-cat-full-001` sweep (`study-full`) is in [`f_compare/output/
 - The replicate scores, training history, paired contrast summary, budget checks, and all three figures are original run exports. Larger tables use lossless gzip compression and can be opened directly with `pandas.read_csv`.
 - The comparison, individual paired contrasts, query/reply corruption asymmetry, reachability, validation reach and its summary, and interpretation tables were regenerated from those exports with the comparison notebook's calculations. The regenerated paired contrast summary and budget checks agreed with the original exports.
 
-The run's execution marker, per-case evaluation files, job manifests, checkpoints, and logs belong to the VACC experiment directory. The local pipeline writes new experiments under `.local/experiments/`.
+The [full VACC run archive](https://drive.google.com/file/d/1WTdLxN4oGWtHn1gwgxx19uRclo0HoOqN/view) (ZIP, 3.35 GB) includes the job matrix, original reports and completion marker, per-case evaluations, and best and last checkpoints. The archive inventory matches all 1,410 jobs in the matrix. The local pipeline writes new experiments under `.local/experiments/`.
 
 ## Start on VACC
 
