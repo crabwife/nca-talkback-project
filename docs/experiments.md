@@ -54,6 +54,7 @@ The training counts below refer to the learning profiles. The corresponding `-sm
 
 | Profile | Question | Training runs | Status |
 |---|---|---:|---|
+| [`study-continuous-width`](#continuous-update-width) | Does a wider update MLP improve unseen-angle reconstruction with raw neighbor access? | 10 | CPU smoke completed |
 | [`study-controls`](#clean-channel-controls) | Can the continuous and FP32 references learn on clean channels? | 6 | CPU smoke completed |
 | [`study-conditioning`](#conditioning) | Does the continuous control benefit from directly receiving the transform cue? | 2 | CPU smoke completed |
 | [`study-packet-conditioning`](#conditioning) | Does cue access affect the packet-based models as well? | 30 | CPU smoke completed |
@@ -64,6 +65,16 @@ The training counts below refer to the learning profiles. The corresponding `-sm
 | [`study-sprite-smoke`](#native-resolution-sprites) | Can a native-resolution sprite pass import, execution, and reporting? | 1 short run per selected sprite | CPU smoke completed with stand-in sprites |
 
 [Submission examples and expected output locations](vacc.md#diagnostic-profiles).
+
+### Continuous update width
+
+`study-continuous-width` compares **128 and 256 hidden units in the update MLP**. Each model uses the continuous-neighbor control with 16 FP32 state channels, eight raw neighbor vectors in the same layout, and the same seed-local transformation cue. This gives an interior cell 4,096 incoming neighbor bits at each update in both variants. The update MLP takes 153 inputs, including the cell's own 16 state channels and 9 cue inputs, and returns a 16-channel update.
+
+Both widths train five times on the same cat splits and curriculum, pairing training streams by replicate ID. They use 6,000 optimizer steps, with 2,000 fresh-seed steps before state pooling, and score the same cases at 64 and 128 rollout steps. The two widths train from fresh initializations of their own shape. Parameter counts and estimated MACs increase with width while rollout and communication costs stay paired.
+
+Use `width_angle_quality.png` for the held-out-angle split at both horizons. Points are training-replicate means and bars are 95% bootstrap intervals. `width_contrasts.csv` retains the individual width-256-minus-width-128 differences and costs. `width_contrast_summary.csv` resamples the five paired differences within each split and horizon. Negative differences favor width 256 for foreground and detail error. Positive differences favor width 256 for silhouette IoU and pass fraction. If widening helps, the effect can reflect either expressive capacity or optimization under this schedule.
+
+`study-continuous-width-smoke` uses both widths, one training replicate each, and two optimizer steps on smaller geometry. [Run the width comparison](vacc.md#continuous-update-width-comparison).
 
 ### Clean-channel controls
 

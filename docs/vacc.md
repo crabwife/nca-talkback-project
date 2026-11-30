@@ -67,6 +67,7 @@ Use the same `plan`, `submit`, and `status` commands with the profile and a fres
 
 | Profile | Extra argument | Parallel cap · requested walltime | Expected training and evaluation counts |
 |---|---|---|---:|
+| `study-continuous-width` | — | 2 · 04:00:00 | 10 each |
 | `study-controls` | — | 2 · 04:00:00 | 6 each |
 | `study-conditioning` | — | 2 · 04:00:00 | 2 each |
 | `study-quantization` | — | 2 · 04:00:00 | 39 each |
@@ -85,6 +86,19 @@ bash slurm/run.sh status --experiment vacc-packet-conditioning-001
 ```
 
 For native-resolution experiments, [stage the selected PNG](experiments.md#native-resolution-sprites) first and pass its ID to `plan`, `submit`, or `local`. For other diagnostic smoke tests, append `-smoke` to the learning profile and use a new experiment name. Status needs only the experiment name. Study-run status reports expected rows, training checkpoints, rows at the final training step, completed evaluations, and `comparison_ready`.
+
+### Continuous update-width comparison
+
+Run the two-row CPU check before submitting the learning experiment.
+
+```bash
+bash slurm/run.sh local --profile study-continuous-width-smoke --device cpu --experiment continuous-width-smoke-001
+bash slurm/run.sh plan --profile study-continuous-width
+bash slurm/run.sh submit --profile study-continuous-width --experiment vacc-continuous-width-001 --max-parallel 2 --time 04:00:00
+bash slurm/run.sh status --experiment vacc-continuous-width-001
+```
+
+The learning plan has ten runs. Inspect `width_angle_quality.png`, `width_contrast_summary.csv`, and the usual score tables and learning curves in `.local/experiments/vacc-continuous-width-001/f_compare/output/`.
 
 ## Find run outputs
 
