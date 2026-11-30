@@ -1,0 +1,8 @@
+item,interpretation
+scope,one transformed cat; independent composition/angle/color/translation/joint panels; no Phase 2
+uncertainty,"CIs resample training replicates; one replicate yields undefined CI, not zero uncertainty"
+protocol,same-width message and query/reply MLPs have unequal parameters; inspect counts or the matched profile
+float control,same-shape float messages isolate quantization at equal updates; their 32-bit components are charged and not bit-matched
+reliability,test flips replace training flip rates; learned Bernoulli stochasticity remains active at every test rate
+success,"gate combines foreground error, silhouette overlap, and detail relative to an oracle-mask flat-color baseline"
+limits,failure under finite training/communication budgets does not prove representational impossibility

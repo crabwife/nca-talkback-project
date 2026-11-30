@@ -10,6 +10,15 @@ The current study is **Phase 1 only**: one image reproduced under translation, r
 
 The six original protocols are retained: outbound deterministic/Bernoulli messages, and deterministic/query-Bernoulli/reply-Bernoulli/both-Bernoulli query–reply. New study profiles sweep **MLP hidden widths 32/64/128** and **1/2/4-bit vector payloads**. Widths are hidden-unit counts, not transmitted bits. The private cell state is **16 channels in every study profile**.
 
+## Full-run results
+
+The completed `vacc-cat-full-001` sweep (`study-full`) is in [`f_compare/output/`](f_compare/output/). The reports cover all 1,410 model–budget–replicate combinations, with 128,160 replicate-score rows and 42,300 validation-history rows through optimizer step 6,000.
+
+- The replicate scores, training history, paired contrast summary, budget checks, and all three figures are original run exports. Larger tables use lossless gzip compression and can be opened directly with `pandas.read_csv`.
+- The comparison, individual paired contrasts, query/reply corruption asymmetry, reachability, validation reach and its summary, and interpretation tables were regenerated from those exports with the comparison notebook's calculations. The regenerated paired contrast summary and budget checks agreed with the original exports.
+
+The run's execution marker, per-case evaluation files, job manifests, checkpoints, and logs belong to the VACC experiment directory. The local pipeline writes new experiments under `.local/experiments/`.
+
 ## Start on VACC
 
 From the existing repository root and activated Python environment:
@@ -265,7 +274,7 @@ Actual artifacts are isolated under:
   h_compare/output/
 ```
 
-`src` links back to the repository notebooks; each task's `input` links to the preceding task's `output`. `.local` is gitignored. Historical smoke outputs already tracked in the repository are retained as examples and are not used as current experiment results. A new smoke experiment cannot overwrite a full experiment. Existing experiment names require explicit resumption. Do not `git pull` or edit source while an experiment is running: workers reject changed notebook source. The source check excludes saved display outputs and notebook metadata.
+`src` links back to the repository notebooks; each task's `input` links to the preceding task's `output`. `.local` is gitignored. Historical smoke outputs are available in the [legacy snapshot](https://github.com/crabwife/nca-talkback-project/tree/49983e999f8a2f192c4c25bca49c72d7dc030023). A new smoke experiment cannot overwrite a full experiment. Existing experiment names require explicit resumption. Do not `git pull` or edit source while an experiment is running: workers reject changed notebook source. The source check excludes saved display outputs and notebook metadata.
 
 ## Local CLI / optional Jupyter
 
