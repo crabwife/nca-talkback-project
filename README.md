@@ -12,6 +12,8 @@ The six original protocols are retained: outbound deterministic/Bernoulli messag
 
 ## Full-run results
 
+[Browse statistics and captioned figures by configuration](f_compare/output/configs/README.md).
+
 [Browse the full results on GitHub](f_compare/output/README.md) for the completed `vacc-cat-full-001` sweep (`study-full`). The reports cover all 1,410 model–budget–replicate combinations, with 128,160 replicate-score rows and 42,300 validation-history rows through optimizer step 6,000.
 
 - The replicate scores, training history, paired contrast summary, budget checks, and all three figures are original run exports. Larger tables use lossless gzip compression and can be opened directly with `pandas.read_csv`.

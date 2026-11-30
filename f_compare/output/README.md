@@ -4,6 +4,8 @@ The tables and figures below cover the 1,410 runs in `vacc-cat-full-001`. Each l
 
 [Job matrix](job_matrix.csv) · [Original completion record](comparison_complete.json)
 
+[Browse 282 configurations with captioned figures and summary statistics](configs/README.md).
+
 ## Figures
 
 - [Bandwidth and hidden width](bandwidth_width.png)
